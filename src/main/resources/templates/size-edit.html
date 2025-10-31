@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout(~{::body})">
+<head>
+    <meta charset="UTF-8">
+    <title>Изменить размер</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2 style="text-align:center;">Редактировать размер</h2>
+
+<form th:action="@{'/sizes/edit/' + ${size.id}}" th:object="${size}" method="post"
+      style="max-width:400px;margin:auto;">
+    <label>Название</label>
+    <input th:field="*{name}" required>
+    <button type="submit">Сохранить</button>
+</form>
+
+<div style="text-align:center;margin-top:20px;">
+    <a th:href="@{/sizes}">Назад к списку</a>
+</div>
+</body>
+</html>

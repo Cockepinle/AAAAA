@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout(~{::body})">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Категории</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<h2 style="text-align:center;">Категории</h2>
+
+<div th:if="${errorMessage}"
+     style="color:red;text-align:center"
+     th:text="${errorMessage}">
+</div>
+
+<form th:action="@{/categories}"
+      th:object="${category}"
+      method="post"
+      style="max-width:360px;margin:auto;">
+    <label>Название</label>
+    <input th:field="*{name}" required>
+    <button type="submit">Добавить</button>
+</form>
+
+<form th:action="@{/categories}"
+      method="get"
+      style="text-align:center;margin-top:10px;">
+    <input type="text" name="q" th:value="${q}" placeholder="Поиск по названию">
+    <button type="submit">Искать</button>
+</form>
+
+<form th:action="@{/categories/delete-multiple}" method="post">
+    <table border="1" style="margin:20px auto;border-collapse:collapse;">
+        <tr>
+            <th><input type="checkbox" id="selectAll" onclick="toggleAll(this)"></th>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Удалить</th>
+            <th>Изменить</th>
+        </tr>
+        <tr th:each="c : ${categories}">
+            <td><input type="checkbox" name="ids" th:value="${c.id}"></td>
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.name}"></td>
+            <td><a th:href="@{'/categories/delete/' + ${c.id}}">Удалить</a></td>
+            <td><a th:href="@{'/categories/edit/' + ${c.id}}">Изменить</a></td>
+        </tr>
+    </table>
+
+    <div style="text-align:center;">
+        <button type="submit">Удалить выбранные</button>
+    </div>
+</form>
+
+<script>
+    function toggleAll(source) {
+        document.querySelectorAll('input[name="ids"]').forEach(cb => cb.checked = source.checked);
+    }
+</script>
+
+</body>
+</html>

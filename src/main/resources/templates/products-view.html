@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::#content})}">
+<section id="content">
+    <div class="catalog-container">
+        <h2>Каталог украшений</h2>
+
+        <div class="filters">
+            <form th:action="@{/products/view}" method="get">
+                <input type="text" name="material" th:value="${materialFilter}" placeholder="Материал или ключевое слово">
+                <button type="submit">Найти</button>
+                <a th:href="@{/products/view}">
+                    <button type="button">Сбросить</button>
+                </a>
+            </form>
+        </div>
+
+        <div class="sort-links">
+            <a th:href="@{/products/view(sort='asc')}">↑ Цена (по возрастанию)</a> |
+            <a th:href="@{/products/view(sort='desc')}">↓ Цена (по убыванию)</a>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card" th:each="p : ${products}">
+                <div class="product-info">
+                    <h3 th:text="${p.name}"></h3>
+                    <p th:text="'Материал: ' + ${p.material}"></p>
+                    <p th:text="'Категория: ' + (${p.category != null ? p.category.name : '-'})"></p>
+                    <p class="product-price" th:text="${p.price + ' ₽'}"></p>
+                    <a th:href="@{'/products/details/' + ${p.id}}" class="view-btn">Подробнее</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-home">
+            <a th:href="@{/home}">← Вернуться на главную</a>
+        </div>
+    </div>
+</section>
+</html>

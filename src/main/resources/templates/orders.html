@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="fragments/layout :: layout(~{::body})">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Заказы</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<h2 style="text-align:center;">Заказы</h2>
+
+<div th:if="${errorMessage}"
+     style="color:red;text-align:center"
+     th:text="${errorMessage}">
+</div>
+
+<div sec:authorize="hasRole('USER')">
+    <form th:action="@{/orders}"
+          method="post"
+          style="max-width:520px;margin:auto;">
+        <label>Дата</label>
+        <input type="date" name="orderDate" th:value="${today}">
+
+        <label>Клиент</label>
+        <select name="customerId" required>
+            <option th:each="c : ${customers}"
+                    th:value="${c.id}"
+                    th:text="${c.name + ' (' + c.email + ')'}"></option>
+        </select>
+
+        <label>Товары (Ctrl/Shift для выбора нескольких)</label>
+        <select name="productIds" multiple size="6" style="width:100%;" required>
+            <option th:each="p : ${products}"
+                    th:value="${p.id}"
+                    th:text="${p.name + ' — ' + p.price}"></option>
+        </select>
+
+        <!-- ✅ добавлено -->
+        <label>Размер</label>
+        <select name="sizeId" required>
+            <option th:each="s : ${sizes}" th:value="${s.id}" th:text="${s.name}"></option>
+        </select>
+
+        <button type="submit">Создать заказ</button>
+    </form>
+</div>
+
+<hr>
+
+<div style="text-align:center;margin:10px 0;">
+    <a th:href="@{/orders(sort='asc')}">↑ Дата</a> |
+    <a th:href="@{/orders(sort='desc')}">↓ Дата</a>
+</div>
+
+<form th:action="@{/orders/delete-multiple}" method="post">
+    <table border="1" style="margin:20px auto;border-collapse:collapse;">
+        <tr>
+            <th sec:authorize="hasRole('ADMIN')">
+                <input type="checkbox" id="selectAll" onclick="toggleAll(this)">
+            </th>
+            <th>ID</th>
+            <th>Дата</th>
+            <th>Клиент</th>
+            <th>Товары</th>
+            <th sec:authorize="hasRole('ADMIN')">Действия</th>
+        </tr>
+
+        <tr th:each="o : ${orders}">
+            <td sec:authorize="hasRole('ADMIN')">
+                <input type="checkbox" name="ids" th:value="${o.id}">
+            </td>
+            <td th:text="${o.id}"></td>
+            <td th:text="${o.orderDate}"></td>
+            <td th:text="${o.customer != null ? o.customer.name : '-'}"></td>
+            <td>
+                <span th:each="p : ${o.products}" th:text="${p.name}" style="margin-right:6px;"></span>
+            </td>
+            <td sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{'/orders/edit/' + ${o.id}}">Изменить</a> |
+                <a th:href="@{'/orders/delete/' + ${o.id}}">Удалить</a>
+            </td>
+        </tr>
+    </table>
+
+    <div sec:authorize="hasRole('ADMIN')" style="text-align:center;">
+        <button type="submit">Удалить выбранные</button>
+    </div>
+</form>
+
+<script>
+    function toggleAll(source) {
+        document.querySelectorAll('input[name="ids"]').forEach(cb => cb.checked = source.checked);
+    }
+</script>
+
+<div style="text-align:center;margin-top:20px;">
+    <a th:href="@{/home}">На главную</a>
+</div>
+
+</body>
+</html>

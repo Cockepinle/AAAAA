@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: body">
+<head>
+    <meta charset="UTF-8"><title>Jewelry Catalog</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head><body>
+<h2>Каталог украшений</h2>
+<div class="menu">
+    <a th:href="@{/products/view}">Посмотреть товары</a> |
+    <a th:href="@{/orders/create}">Создать заказ</a> |
+    <a th:href="@{/logout}">Выйти</a>
+</div>
+</body></html>

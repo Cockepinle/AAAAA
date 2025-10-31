@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: body">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать статус</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2 style="text-align:center;">Редактировать статус заказа</h2>
+
+<form th:action="@{'/order-statuses/edit/' + ${status.id}}" th:object="${status}" method="post"
+      style="max-width:400px;margin:auto;">
+    <label>Название</label>
+    <input th:field="*{name}" required>
+
+    <label>Описание</label>
+    <input th:field="*{description}">
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<div style="text-align:center;margin-top:20px;">
+    <a th:href="@{/order-statuses}">Назад</a>
+</div>
+</body>
+</html>

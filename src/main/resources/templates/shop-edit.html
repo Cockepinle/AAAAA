@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout(~{::body})">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать магазин</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<h2 style="text-align:center;">Редактировать магазин</h2>
+
+<form th:action="@{'/shops/edit/' + ${shop.id}}"
+      th:object="${shop}"
+      method="post"
+      style="max-width:400px;margin:auto;">
+
+    <label>Название</label>
+    <input th:field="*{name}" required>
+
+    <label>Адрес</label>
+    <input th:field="*{address}" required>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<div style="text-align:center;margin-top:20px;">
+    <a th:href="@{/shops}">Назад</a>
+</div>
+
+</body>
+</html>

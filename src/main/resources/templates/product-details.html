@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::#content})}">
+<section id="content">
+
+    <div class="details-wrapper">
+        <div class="details-card">
+            <div class="details-image">
+                <img th:src="${product.imageUrl} ?: @{/images/no-image.png}" alt="Фото товара">
+            </div>
+
+            <div class="details-info">
+                <h2 th:text="${product.name}"></h2>
+                <p th:text="'Материал: ' + ${product.material}"></p>
+                <p th:text="'Категория: ' + (${product.category != null ? product.category.name : '-'})"></p>
+                <p th:text="'Магазин: ' + (${product.shop != null ? product.shop.name : '-'})"></p>
+                <p class="price" th:text="${product.price + ' ₽'}"></p>
+
+                <div class="details-actions">
+                    <button>Добавить в корзину</button>
+                    <a th:href="@{/products/view}" class="btn-secondary">Назад к каталогу</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</html>

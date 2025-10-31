@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::#content})}">
+<section id="content">
+    <div class="order-details-container">
+        <h2>Детали заказа №<span th:text="${order.id}"></span></h2>
+
+        <div class="order-info">
+            <p><strong>Дата заказа:</strong> <span th:text="${order.orderDate}"></span></p>
+            <p><strong>Клиент:</strong> <span th:text="${order.customer.name}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${order.customer.email}"></span></p>
+            <p><strong>Размер:</strong> <span th:text="${order.size != null ? order.size.name : '-'}"></span></p>
+            <p><strong>Статус:</strong> <span th:text="${order.status != null ? order.status.name : '-'}"></span></p>
+        </div>
+
+        <h3>Товары в заказе</h3>
+        <table class="order-products">
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Материал</th>
+                <th>Цена</th>
+            </tr>
+            <tr th:each="p : ${order.products}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.name}"></td>
+                <td th:text="${p.material}"></td>
+                <td th:text="${p.price + ' ₽'}"></td>
+            </tr>
+        </table>
+
+        <div class="back-home">
+            <a th:href="@{/orders/view}">← Вернуться к списку заказов</a>
+        </div>
+    </div>
+
+    <style>
+        .order-details-container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(224,184,92,0.25);
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            padding: 35px 45px;
+            color: var(--text-color);
+        }
+
+        .order-info p { margin: 8px 0; }
+
+        .order-products {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .order-products th, .order-products td {
+            border: 1px solid rgba(224,184,92,0.3);
+            padding: 8px 10px;
+            text-align: center;
+        }
+
+        h2, h3 { color: var(--accent); text-align: center; }
+        .back-home { text-align: center; margin-top: 25px; }
+    </style>
+</section>
+</html>

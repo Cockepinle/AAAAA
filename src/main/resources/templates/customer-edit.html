@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout(~{::body})">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать клиента</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<h2 style="text-align:center;">Редактировать клиента</h2>
+
+<form th:action="@{'/customers/edit/' + ${customer.id}}"
+      th:object="${customer}"
+      method="post"
+      style="max-width:400px;margin:auto;">
+
+    <label>Имя</label>
+    <input th:field="*{name}" required>
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}" required>
+
+    <label>Телефон</label>
+    <input th:field="*{phone}" required>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<div style="text-align:center;margin-top:20px;">
+    <a th:href="@{/customers}">Назад</a>
+</div>
+
+</body>
+</html>

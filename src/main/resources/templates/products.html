@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="fragments/layout :: layout(~{::body})">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Товары</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<h2 style="text-align:center;">Товары</h2>
+
+<div th:if="${errorMessage}" style="color:red;text-align:center" th:text="${errorMessage}"></div>
+
+<div sec:authorize="hasRole('ADMIN')">
+    <form th:action="@{/products}" th:object="${product}" method="post" style="max-width:460px;margin:auto;">
+        <label>Название</label>
+        <input th:field="*{name}" required>
+
+        <label>Материал</label>
+        <input th:field="*{material}" required>
+
+        <label>Цена</label>
+        <input type="number" step="0.01" th:field="*{price}" required>
+
+        <label>Категория</label>
+        <select th:field="*{category.id}">
+            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+        </select>
+
+        <label>Магазин</label>
+        <select th:field="*{shop.id}">
+            <option th:each="s : ${shops}" th:value="${s.id}" th:text="${s.name}"></option>
+        </select>
+
+        <button type="submit">Добавить</button>
+    </form>
+</div>
+
+<hr>
+
+<form th:action="@{/products}" method="get" style="text-align:center;">
+    <input type="text" name="material" th:value="${materialFilter}" placeholder="Материал">
+    <button type="submit">Фильтр</button>
+    <a th:href="@{/products}">
+        <button type="button">Сброс</button>
+    </a>
+</form>
+
+<div style="text-align:center;margin-top:8px;">
+    <a th:href="@{/products(sort='asc')}">↑ Цена</a> |
+    <a th:href="@{/products(sort='desc')}">↓ Цена</a>
+</div>
+
+<form th:action="@{/products/delete-multiple}" method="post">
+    <div class="table-wrapper">
+        <table border="1" style="margin:20px auto;border-collapse:collapse;">
+            <tr>
+                <th sec:authorize="hasRole('ADMIN')"></th>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Материал</th>
+                <th>Цена</th>
+                <th>Категория</th>
+                <th>Магазин</th>
+                <th sec:authorize="hasRole('ADMIN')">Действия</th>
+            </tr>
+
+            <tr th:each="p : ${products}">
+                <td sec:authorize="hasRole('ADMIN')">
+                    <input type="checkbox" name="ids" th:value="${p.id}">
+                </td>
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.name}"></td>
+                <td th:text="${p.material}"></td>
+                <td th:text="${p.price}"></td>
+                <td th:text="${p.category != null ? p.category.name : '-'}"></td>
+                <td th:text="${p.shop != null ? p.shop.name : '-'}"></td>
+                <td sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{'/products/edit/' + ${p.id}}">Изменить</a> |
+                    <a th:href="@{'/products/delete/' + ${p.id}}">Удалить</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div sec:authorize="hasRole('ADMIN')" style="text-align:center;">
+        <button type="submit">Удалить выбранные</button>
+    </div>
+</form>
+
+<div style="text-align:center;margin-top:20px;">
+    <a th:href="@{/home}">На главную</a>
+</div>
+
+</body>
+</html>

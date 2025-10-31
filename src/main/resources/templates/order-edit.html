@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout(~{::body})">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать заказ</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h2 style="text-align:center;">Редактировать заказ</h2>
+
+<form th:action="@{'/orders/edit/' + ${order.id}}"
+      method="post"
+      style="max-width:480px;margin:auto;">
+    <label>Дата</label>
+    <input type="date" name="orderDate" th:value="${order.orderDate}" required>
+
+    <label>Клиент</label>
+    <select name="customerId" required>
+        <option th:each="c : ${customers}"
+                th:value="${c.id}"
+                th:selected="${order.customer != null and c.id == order.customer.id}"
+                th:text="${c.name}">
+        </option>
+    </select>
+
+    <label>Товары (Ctrl/Shift для выбора нескольких)</label>
+    <select name="productIds" multiple size="6" style="width:100%;" required>
+        <option th:each="p : ${products}"
+                th:value="${p.id}"
+                th:selected="${order.products.contains(p)}"
+                th:text="${p.name}">
+        </option>
+    </select>
+
+    <!-- ✅ добавлено: выбор статуса -->
+    <label>Статус заказа</label>
+    <select name="statusId" required>
+        <option th:each="s : ${statuses}"
+                th:value="${s.id}"
+                th:selected="${order.status != null and order.status.id == s.id}"
+                th:text="${s.name}">
+        </option>
+    </select>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<div style="text-align:center;margin-top:20px;">
+    <a th:href="@{/orders}">Назад</a>
+</div>
+
+</body>
+</html>

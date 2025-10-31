@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: body">
+<head>
+    <meta charset="UTF-8">
+    <title>Статусы заказов</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2 style="text-align:center;">Статусы заказов</h2>
+
+<div th:if="${errorMessage}" style="color:red;text-align:center" th:text="${errorMessage}"></div>
+
+<form th:action="@{/order-statuses}" th:object="${status}" method="post" style="max-width:400px;margin:auto;">
+    <label>Название</label>
+    <input th:field="*{name}" required>
+    <label>Описание</label>
+    <input th:field="*{description}">
+    <button type="submit">Добавить</button>
+</form>
+
+<form th:action="@{/order-statuses}" method="get" style="text-align:center;margin-top:10px;">
+    <input type="text" name="q" th:value="${q}" placeholder="Поиск по названию">
+    <button type="submit">Искать</button>
+</form>
+
+<table border="1" style="margin:20px auto;border-collapse:collapse;">
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Описание</th>
+        <th>Действия</th>
+    </tr>
+    <tr th:each="s : ${statuses}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.description}"></td>
+        <td>
+            <a th:href="@{'/order-statuses/edit/' + ${s.id}}">Изменить</a> |
+            <a th:href="@{'/order-statuses/delete/' + ${s.id}}">Удалить</a>
+        </td>
+    </tr>
+</table>
+
+<div style="text-align:center;margin-top:20px;">
+    <a th:href="@{/home}">На главную</a>
+</div>
+</body>
+</html>

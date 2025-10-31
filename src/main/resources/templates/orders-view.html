@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::#content})}">
+<body>
+
+<section id="content" class="orders-view-section">
+
+    <h2>Список заказов</h2>
+
+    <div class="sort-links">
+        <a th:href="@{/orders/view(sort='asc')}">↑ По дате (возр.)</a> |
+        <a th:href="@{/orders/view(sort='desc')}">↓ По дате (убыв.)</a>
+    </div>
+
+    <table class="orders-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Дата</th>
+            <th>Товары</th>
+            <th>Доп</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="o : ${orders}">
+            <td th:text="${o.id}"></td>
+            <td th:text="${o.orderDate}"></td>
+            <td>
+                <span th:each="p : ${o.products}"
+                      th:text="${p.name}"
+                      style="margin-right:8px;"></span>
+            </td>
+            <td>
+                <a th:href="@{'/orders/details/' + ${o.id}}" class="view-link">
+                    Подробнее
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="back-link">
+        <a th:href="@{/home}">Вернуться на главную</a>
+    </div>
+
+</section>
+
+<style>
+    .orders-view-section {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 30px 40px;
+        border: 1px solid rgba(224,184,92,0.25);
+        border-radius: 14px;
+        background: rgba(255,255,255,0.05);
+        color: var(--text-color);
+        box-shadow: 0 6px 30px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+        text-align: center;
+        color: var(--accent);
+        font-family: 'Playfair Display', serif;
+        margin-bottom: 20px;
+    }
+
+    .sort-links {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    .orders-table th, .orders-table td {
+        border: 1px solid rgba(224,184,92,0.3);
+        padding: 10px;
+    }
+
+    .orders-table th {
+        color: var(--accent);
+        font-weight: 600;
+        background: rgba(255,255,255,0.05);
+    }
+
+    .back-link {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .back-link a {
+        color: var(--accent);
+        text-decoration: none;
+    }
+
+    .back-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+</body>
+</html>

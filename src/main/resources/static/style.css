@@ -1,0 +1,489 @@
+/* ====== СТИЛЬ ДЛЯ ЮВЕЛИРНОГО МАГАЗИНА LUX JEWELRY ====== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap');
+
+:root {
+    --bg-gradient: radial-gradient(circle at 30% 20%, #2a1f1b, #0e0a09 70%);
+    --text-color: #ffffff;
+    --accent: #e0b85c;
+    --hover: #f4d281;
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --bg-dark: #0c0b0e;
+    --bg-panel: #1a1820;
+    --text-light: #fff;
+}
+
+/* ==== ОСНОВА ==== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    text-align: center;
+    letter-spacing: 0.5px;
+    margin-top: 30px;
+}
+
+/* ==== ССЫЛКИ ==== */
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: 0.3s;
+}
+a:hover {
+    color: var(--hover);
+    text-shadow: 0 0 10px rgba(244,210,129,0.5);
+}
+
+/* ==== КНОПКИ ==== */
+button {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+button:hover {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 12px rgba(244,210,129,0.4);
+}
+
+/* ==== ФОРМЫ ==== */
+input, select {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(224,184,92,0.6);
+    color: #fff;
+    border-radius: 6px;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--hover);
+    box-shadow: 0 0 10px rgba(244,210,129,0.4);
+}
+
+/* ==== ФОРМА ==== */
+form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(224,184,92,0.3);
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 500px;
+    margin: 40px auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+/* ==== ТАБЛИЦЫ ==== */
+table {
+    border-collapse: collapse;
+    margin: 30px auto;
+    width: 90%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid rgba(224,184,92,0.3);
+}
+th {
+    background: rgba(255,255,255,0.08);
+    color: var(--accent);
+    font-family: 'Playfair Display', serif;
+}
+tr:nth-child(even) {
+    background: rgba(255,255,255,0.04);
+}
+tr:nth-child(odd) {
+    background: rgba(255,255,255,0.02);
+}
+tr:hover {
+    background: rgba(224,184,92,0.08);
+}
+
+/* ==== ЭЛЕГАНТНЫЙ КОМПАКТНЫЙ HEADER ==== */
+.lux-header {
+    background: #1E1C3A;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 40px;
+    height: 58px;
+    border-bottom: 1px solid rgba(224,184,92,0.2);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+/* Логотип */
+.lux-logo a {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    transition: 0.3s;
+}
+.lux-logo a:hover {
+    color: var(--hover);
+}
+
+/* Навигация */
+.lux-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+}
+.lux-nav a {
+    color: #f2f2f2;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.lux-nav a:hover {
+    color: var(--accent);
+}
+
+/* Профиль и кнопка */
+.lux-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.lux-profile span {
+    color: #AFAEC3;
+    font-size: 13px;
+}
+.lux-profile button {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.lux-profile button:hover {
+    background: var(--accent);
+    color: #1E1C3A;
+}
+
+/* ==== FOOTER ==== */
+.lux-footer {
+    background: #1E1C3A;
+    text-align: center;
+    padding: 16px 0;
+    color: #AFAEC3;
+    font-size: 13px;
+    border-top: 1px solid rgba(224,184,92,0.2);
+    margin-top: 50px;
+}
+
+/* ==== ОСНОВНОЙ КОНТЕНТ ==== */
+main {
+    padding-top: 20px;
+}
+
+/* ==== КАТАЛОГ ==== */
+.catalog-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 30px 0;
+}
+.filters input {
+    flex: 1;
+    min-width: 250px;
+    max-width: 400px;
+}
+.sort-links {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+}
+.product-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(224,184,92,0.3);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    text-align: center;
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(224,184,92,0.25);
+}
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(224,184,92,0.2);
+}
+.product-info {
+    padding: 15px;
+}
+.product-info h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+.product-price {
+    color: var(--hover);
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 10px;
+}
+.view-btn {
+    display: inline-block;
+    margin-top: 12px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+.view-btn:hover {
+    background: var(--accent);
+    color: #000;
+}
+
+/* ==== СТРАНИЦА ПОДРОБНОСТЕЙ ==== */
+.details-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 80vh;
+    padding: 40px 0;
+}
+.details-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(224,184,92,0.25);
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.6);
+    overflow: hidden;
+    max-width: 950px;
+    width: 95%;
+    margin-bottom: 40px;
+}
+.details-image {
+    flex: 1 1 400px;
+    background: rgba(0,0,0,0.3);
+}
+.details-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.details-info {
+    flex: 1 1 400px;
+    padding: 35px;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+.details-info h2 {
+    color: var(--accent);
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+.details-info p {
+    margin: 8px 0;
+    font-size: 16px;
+    color: var(--text-color);
+}
+.details-info .price {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--hover);
+    margin: 20px 0;
+}
+.details-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+}
+.details-actions button,
+.details-actions .btn-secondary {
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: #000;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.details-actions .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+}
+.details-actions button:hover,
+.details-actions .btn-secondary:hover {
+    background: var(--hover);
+    color: #000;
+    transform: translateY(-2px);
+}
+
+/* ==== BACK HOME ==== */
+.back-home {
+    text-align: center;
+    margin: 50px 0 20px;
+}
+.back-home a {
+    color: var(--accent);
+    font-weight: 500;
+}
+.back-home a:hover {
+    color: var(--hover);
+}
+/* ==== ФИКС ВЫХОДЯЩЕЙ КНОПКИ ==== */
+.lux-profile form {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.lux-profile button {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    line-height: 1; /* выравнивает кнопку по высоте */
+}
+
+.lux-profile button:hover {
+    background: var(--accent);
+    color: #1E1C3A;
+    transform: none;
+}
+/* ==== ОБЕРТКА ДЛЯ ТАБЛИЦ ==== */
+.table-wrapper {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(224, 184, 92, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+    overflow-x: auto; /* если таблица шире контейнера — появляется скролл */
+}
+
+/* фикс для таблицы внутри */
+.table-wrapper table {
+    width: 100%;
+    min-width: 700px; /* чтобы структура не ломалась при узком экране */
+}
+/* ==== СТРАНИЦА ОШИБКИ ==== */
+.error-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: radial-gradient(circle at center, #2b223f 0%, #1b182f 100%);
+    color: #f2f2f2;
+    font-family: 'Inter', sans-serif;
+}
+
+.error-container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px 60px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(122, 95, 255, 0.2);
+}
+
+.error-container h1 {
+    color: #9C89FF;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.error-container p {
+    color: #AFAEC3;
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+.lux-button {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 1px solid #9C89FF;
+    border-radius: 10px;
+    color: #F2F2F2;
+    text-decoration: none;
+    transition: 0.2s;
+    background: linear-gradient(90deg, #7A5FFF 0%, #9C89FF 100%);
+}
+
+.lux-button:hover {
+    background: linear-gradient(90deg, #9C89FF 0%, #7A5FFF 100%);
+    box-shadow: 0 0 15px rgba(156, 137, 255, 0.6);
+}
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1; /* растягивает контент, чтобы футер был прижат к низу */
+}
+
+.lux-footer {
+    background-color: #1E1C3A;
+    color: #F2F2F2;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: auto;
+}
+

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout(~{::body})">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Клиенты</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<h2 style="text-align:center;">Клиенты</h2>
+
+<div th:if="${errorMessage}"
+     style="color:red;text-align:center"
+     th:text="${errorMessage}">
+</div>
+
+<form th:action="@{/customers}"
+      th:object="${customer}"
+      method="post"
+      style="max-width:420px;margin:auto;">
+    <label>Имя</label>
+    <input th:field="*{name}" required>
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}" required>
+
+    <label>Телефон</label>
+    <input th:field="*{phone}">
+
+    <button type="submit">Добавить</button>
+</form>
+
+<form th:action="@{/customers}"
+      method="get"
+      style="text-align:center;margin-top:10px;">
+    <input type="text" name="q" th:value="${q}" placeholder="Имя или email">
+    <button type="submit">Искать</button>
+</form>
+
+<form th:action="@{/customers/delete-multiple}" method="post">
+    <div class="table-wrapper">
+
+        <table border="1" style="margin:20px auto;border-collapse:collapse;">
+            <tr>
+                <th><input type="checkbox" id="selectAll" onclick="toggleAll(this)"></th>
+                <th>ID</th>
+                <th>Имя</th>
+                <th>Email</th>
+                <th>Телефон</th>
+                <th>Удалить</th>
+                <th>Изменить</th>
+            </tr>
+            <tr th:each="c : ${customers}">
+                <td><input type="checkbox" name="ids" th:value="${c.id}"></td>
+                <td th:text="${c.id}"></td>
+                <td th:text="${c.name}"></td>
+                <td th:text="${c.email}"></td>
+                <td th:text="${c.phone}"></td>
+                <td><a th:href="@{'/customers/delete/' + ${c.id}}">Удалить</a></td>
+                <td><a th:href="@{'/customers/edit/' + ${c.id}}">Изменить</a></td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="text-align:center;">
+        <button type="submit">Удалить выбранные</button>
+    </div>
+</form>
+
+<script>
+    function toggleAll(source) {
+        document.querySelectorAll('input[name="ids"]').forEach(cb => cb.checked = source.checked);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(content)">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle} ?: 'LUX Jewelry'"></title>
+    <link rel="stylesheet" th:href="@{/style.css}" />
+</head>
+<body>
+<header class="lux-header">
+    <div class="lux-logo">
+        <a th:href="@{/products/view}">💎 LUX Jewelry</a>
+    </div>
+
+    <nav class="lux-nav">
+        <ul>
+            <!-- Пользователь -->
+            <li sec:authorize="hasRole('USER')"><a th:href="@{/products/view}">Каталог</a></li>
+            <li sec:authorize="hasRole('USER')"><a th:href="@{/orders/create}">Создать заказ</a></li>
+            <li sec:authorize="hasAnyRole('ADMIN')"><a th:href="@{/sizes}">Размеры</a></li>
+
+            <!-- Менеджер -->
+            <li sec:authorize="hasRole('MANAGER')"><a th:href="@{/orders/view}">Просмотр заказов</a></li>
+
+            <!-- Админ -->
+            <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/products}">Товары</a></li>
+            <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/categories}">Категории</a></li>
+            <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/shops}">Магазины</a></li>
+            <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/customers}">Клиенты</a></li>
+            <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/orders}">Заказы</a></li>
+        </ul>
+    </nav>
+
+    <div class="lux-profile" sec:authorize="isAuthenticated()">
+        <span th:text="${#authentication.name}"></span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Выйти</button>
+        </form>
+    </div>
+</header>
+
+<main>
+    <div th:insert="${content}"></div>
+</main>
+
+<footer class="lux-footer">
+    <p>© 2025 LUX Jewelry</p>
+</footer>
+</body>
+</html>

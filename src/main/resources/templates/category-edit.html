@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragments/layout :: layout(~{::body})">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать категорию</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<h2 style="text-align:center;">Редактировать категорию</h2>
+
+<form th:action="@{'/categories/edit/' + ${category.id}}"
+      th:object="${category}"
+      method="post"
+      style="max-width:400px;margin:auto;">
+    <label>Название</label>
+    <input th:field="*{name}" required>
+    <button type="submit">Сохранить</button>
+</form>
+
+<div style="text-align:center;margin-top:20px;">
+    <a th:href="@{/categories}">Назад</a>
+</div>
+
+</body>
+</html>

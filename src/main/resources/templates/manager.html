@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="fragments/layout :: body">
+<head>
+    <meta charset="UTF-8"><title>Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head><body>
+<h2>Кабинет менеджера</h2>
+<div class="menu">
+    <a th:href="@{/products/view}">Просмотр товаров</a> |
+    <a th:href="@{/orders/view}">Просмотр заказов</a> |
+    <a th:href="@{/logout}">Выйти</a>
+</div>
+</body></html>
